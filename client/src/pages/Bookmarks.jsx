@@ -1,0 +1,269 @@
+import Navbar from "../components/Navbar";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { FaHeart } from "react-icons/fa";
+
+function Bookmarks() {
+  const [bookmarks, setBookmarks] = useState([]);
+  const [wishlist, setWishlist] = useState([]);
+
+  useEffect(() => {
+    const fetchBookmarks = async () => {
+      try {
+        const res = await axios.get(
+          "http://localhost:5000/api/products/category/Bookmark"
+        );
+
+        setBookmarks(res.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    const fetchWishlist = async () => {
+      try {
+        const token = localStorage.getItem("token");
+
+        if (!token) return;
+
+        const res = await axios.get(
+          "http://localhost:5000/api/wishlist",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        setWishlist(res.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchBookmarks();
+    fetchWishlist();
+  }, []);
+
+  // Check Wishlist
+  const isWishlisted = (productId) => {
+    return wishlist.some(
+      (item) => item.product._id === productId
+    );
+  };
+
+  // Toggle Wishlist
+  const toggleWishlist = async (productId) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      alert("Please login first.");
+      return;
+    }
+
+    const alreadyWishlisted = isWishlisted(productId);
+
+    try {
+      if (alreadyWishlisted) {
+        const item = wishlist.find(
+          (w) => w.product._id === productId
+        );
+
+        setWishlist((prev) =>
+          prev.filter((w) => w._id !== item._id)
+        );
+
+        await axios.delete(
+          `http://localhost:5000/api/wishlist/${item._id}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+      } else {
+        const tempItem = {
+          _id: `temp-${productId}`,
+          product: {
+            _id: productId,
+          },
+        };
+
+        setWishlist((prev) => [...prev, tempItem]);
+
+        const res = await axios.post(
+          "http://localhost:5000/api/wishlist/add",
+          {
+            productId,
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        setWishlist((prev) =>
+          prev.map((item) =>
+            item._id === `temp-${productId}`
+              ? res.data.wishlistItem
+              : item
+          )
+        );
+      }
+    } catch (error) {
+      console.error(error);
+
+      try {
+        const res = await axios.get(
+          "http://localhost:5000/api/wishlist",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        setWishlist(res.data);
+      } catch (reloadError) {
+        console.error(reloadError);
+      }
+    }
+  };
+
+  // Add to Cart
+  const addToCart = async (productId) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      alert("Please login first.");
+      return;
+    }
+
+    try {
+      await axios.post(
+        "http://localhost:5000/api/cart/add",
+        {
+          productId,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      alert("Product added to cart! 🛒");
+    } catch (error) {
+      console.error(error);
+      alert("Unable to add product to cart.");
+    }
+  };
+
+  if (bookmarks.length === 0) {
+    return (
+      <>
+        <Navbar />
+
+        <h2
+          style={{
+            textAlign: "center",
+            marginTop: "100px",
+          }}
+        >
+          Loading...
+        </h2>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Navbar />
+
+      <section className="products-page">
+
+        <h1>Bookmarks</h1>
+
+        <p>
+          Personalized handmade bookmarks created especially for book lovers.
+        </p>
+
+        <div className="products-grid">
+
+          {bookmarks.map((item) => (
+
+            <div
+              className="product-card"
+              key={item._id}
+            >
+
+              {/* Wishlist */}
+              <FaHeart
+                className="wishlist-icon"
+                color={
+                  isWishlisted(item._id)
+                    ? "red"
+                    : "white"
+                }
+                size={22}
+                onClick={() =>
+                  toggleWishlist(item._id)
+                }
+              />
+
+              <img
+                src={item.image}
+                alt={item.name}
+              />
+
+              <h2>{item.name}</h2>
+
+              <h3>₹{item.price}</h3>
+
+              {/* Cart + WhatsApp */}
+              <div className="product-buttons">
+
+                <button
+                  className="cart-button"
+                  onClick={() =>
+                    addToCart(item._id)
+                  }
+                >
+                  Add to Cart
+                </button>
+
+                <button
+                  className="whatsapp-button"
+                  onClick={() =>
+                    window.open(
+                      `https://wa.me/917099311104?text=${encodeURIComponent(
+                        `Hello Art Gallery! 
+
+I'm interested in ordering a ${item.name}.
+
+Price: ₹${item.price}
+
+Please let me know the ordering process. Thank you! `
+                      )}`,
+                      "_blank"
+                    )
+                  }
+                >
+                  Order on WhatsApp
+                </button>
+
+              </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+    </>
+  );
+}
+
+export default Bookmarks;
