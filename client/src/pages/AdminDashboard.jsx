@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -42,7 +43,7 @@ function AdminDashboard() {
   const fetchProducts = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/products"
+        `${API_URL}/api/products`
       );
 
       setProducts(res.data);
@@ -81,7 +82,7 @@ function AdminDashboard() {
       const token = localStorage.getItem("token");
 
       await axios.post(
-        "http://localhost:5000/api/products",
+        `${API_URL}/api/products`,
         {
           ...formData,
           price: Number(formData.price),
@@ -151,7 +152,7 @@ function AdminDashboard() {
       const token = localStorage.getItem("token");
 
       await axios.put(
-        `http://localhost:5000/api/products/${editingProduct._id}`,
+        `${API_URL}/api/products/${editingProduct._id}`,
         {
           ...formData,
           price: Number(formData.price),
@@ -205,7 +206,7 @@ function AdminDashboard() {
       const token = localStorage.getItem("token");
 
       await axios.delete(
-        `http://localhost:5000/api/products/${id}`,
+        `${API_URL}/api/products/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -290,7 +291,6 @@ function AdminDashboard() {
 
       </header>
 
-
       {/* Overview */}
 
       <section className="admin-overview">
@@ -365,7 +365,6 @@ function AdminDashboard() {
 
       </section>
 
-
       {/* Product Management */}
 
       <section className="admin-products-section">
@@ -393,7 +392,6 @@ function AdminDashboard() {
           </button>
 
         </div>
-
 
         {/* Product Form */}
 
@@ -430,7 +428,6 @@ function AdminDashboard() {
                   />
                 </div>
 
-
                 <div className="admin-form-group">
                   <label>Category</label>
 
@@ -454,7 +451,6 @@ function AdminDashboard() {
                   </select>
                 </div>
 
-
                 <div className="admin-form-group">
                   <label>Size</label>
 
@@ -467,7 +463,6 @@ function AdminDashboard() {
                     required
                   />
                 </div>
-
 
                 <div className="admin-form-group">
                   <label>Price</label>
@@ -483,7 +478,6 @@ function AdminDashboard() {
                   />
                 </div>
 
-
                 <div className="admin-form-group admin-full-width">
                   <label>Image URL</label>
 
@@ -497,7 +491,6 @@ function AdminDashboard() {
                   />
                 </div>
 
-
                 <div className="admin-form-group admin-full-width">
                   <label>Description</label>
 
@@ -510,7 +503,6 @@ function AdminDashboard() {
                     required
                   />
                 </div>
-
 
                 <div className="admin-available">
 
@@ -529,7 +521,6 @@ function AdminDashboard() {
                 </div>
 
               </div>
-
 
               <div className="admin-form-buttons">
 
@@ -557,7 +548,6 @@ function AdminDashboard() {
           </div>
 
         )}
-
 
         {/* Category Filter */}
 
@@ -614,7 +604,6 @@ function AdminDashboard() {
           </button>
 
         </div>
-
 
         {/* Products */}
 

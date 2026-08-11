@@ -2,6 +2,7 @@ import Navbar from "../components/Navbar";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { FaHeart } from "react-icons/fa";
+import API_URL from "../api";
 
 function Wishlist() {
   const [wishlist, setWishlist] = useState([]);
@@ -17,7 +18,7 @@ function Wishlist() {
       }
 
       const res = await axios.get(
-        "http://localhost:5000/api/wishlist",
+        `${API_URL}/api/wishlist`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -43,7 +44,7 @@ function Wishlist() {
       const token = localStorage.getItem("token");
 
       await axios.delete(
-        `http://localhost:5000/api/wishlist/${id}`,
+        `${API_URL}/api/wishlist/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -70,7 +71,7 @@ function Wishlist() {
       }
 
       await axios.post(
-        "http://localhost:5000/api/cart/add",
+        `${API_URL}/api/cart/add`,
         {
           productId,
         },
@@ -117,11 +118,13 @@ function Wishlist() {
 
         {wishlist.length === 0 ? (
           <div className="empty-wishlist">
+
             <h2>Your wishlist is empty.</h2>
 
             <p>
               Save products you love and come back to them later.
             </p>
+
           </div>
         ) : (
           <div className="wishlist-grid">

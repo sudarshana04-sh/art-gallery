@@ -2,6 +2,7 @@ import Navbar from "../components/Navbar";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { FaHeart } from "react-icons/fa";
+import API_URL from "../api";
 
 function Portraits() {
   const [products, setProducts] = useState([]);
@@ -11,7 +12,7 @@ function Portraits() {
     const fetchPortraits = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:5000/api/products/category/Portrait"
+          `${API_URL}/api/products/category/Portrait`
         );
 
         setProducts(res.data);
@@ -27,7 +28,7 @@ function Portraits() {
         if (!token) return;
 
         const res = await axios.get(
-          "http://localhost:5000/api/wishlist",
+          `${API_URL}/api/wishlist`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -86,7 +87,7 @@ function Portraits() {
         );
 
         await axios.delete(
-          `http://localhost:5000/api/wishlist/${item._id}`,
+          `${API_URL}/api/wishlist/${item._id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -115,7 +116,7 @@ function Portraits() {
 
         // Add to database
         const res = await axios.post(
-          "http://localhost:5000/api/wishlist/add",
+          `${API_URL}/api/wishlist/add`,
           {
             productId,
           },
@@ -143,7 +144,7 @@ function Portraits() {
       // reload the actual wishlist from database
       try {
         const res = await axios.get(
-          "http://localhost:5000/api/wishlist",
+          `${API_URL}/api/wishlist`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -173,7 +174,7 @@ function Portraits() {
 
     try {
       await axios.post(
-        "http://localhost:5000/api/cart/add",
+        `${API_URL}/api/cart/add`,
         {
           productId,
         },
@@ -253,7 +254,6 @@ function Portraits() {
                 }
               />
 
-
               {/* Product Image */}
 
               <img
@@ -261,13 +261,11 @@ function Portraits() {
                 alt={item.size}
               />
 
-
               {/* Product Information */}
 
               <h2>{item.size}</h2>
 
               <h3>₹{item.price}</h3>
-
 
               {/* Cart + WhatsApp Buttons */}
 
@@ -281,7 +279,6 @@ function Portraits() {
                 >
                   Add to Cart
                 </button>
-
 
                 <button
                   className="whatsapp-button"

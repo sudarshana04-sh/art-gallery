@@ -2,6 +2,7 @@ import Navbar from "../components/Navbar";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { FaWhatsapp } from "react-icons/fa";
+import API_URL from "../api";
 
 function Cart() {
   const [cart, setCart] = useState([]);
@@ -17,7 +18,7 @@ function Cart() {
       }
 
       const res = await axios.get(
-        "http://localhost:5000/api/cart",
+        `${API_URL}/api/cart`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -39,54 +40,55 @@ function Cart() {
 
   // Increase quantity
   const increaseQuantity = async (item) => {
-  try {
-    const token = localStorage.getItem("token");
+    try {
+      const token = localStorage.getItem("token");
 
-    await axios.put(
-      `http://localhost:5000/api/cart/${item._id}`,
-      {
-        quantity: item.quantity + 1,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
+      await axios.put(
+        `${API_URL}/api/cart/${item._id}`,
+        {
+          quantity: item.quantity + 1,
         },
-      }
-    );
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
-    await fetchCart();
+      await fetchCart();
 
-  } catch (error) {
-    console.error(error);
-  }
-};
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   // Decrease quantity
   const decreaseQuantity = async (item) => {
-  if (item.quantity === 1) {
-    return;
-  }
+    if (item.quantity === 1) {
+      return;
+    }
 
-  try {
-    const token = localStorage.getItem("token");
+    try {
+      const token = localStorage.getItem("token");
 
-    await axios.put(
-      `http://localhost:5000/api/cart/${item._id}`,
-      {
-        quantity: item.quantity - 1,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
+      await axios.put(
+        `${API_URL}/api/cart/${item._id}`,
+        {
+          quantity: item.quantity - 1,
         },
-      }
-    );
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
-    await fetchCart();
+      await fetchCart();
 
-  } catch (error) {
-    console.error(error);
-  }
-};
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   // Calculate total
   const total = cart.reduce(
@@ -235,10 +237,7 @@ function Cart() {
 
             </div>
 
-
-            {/* =========================
-                CART SUMMARY
-            ========================= */}
+            {/* CART SUMMARY */}
 
             <div className="cart-summary">
 

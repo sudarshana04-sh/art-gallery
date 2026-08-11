@@ -2,6 +2,7 @@ import Navbar from "../components/Navbar";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { FaHeart } from "react-icons/fa";
+import API_URL from "../api";
 
 function Bookmarks() {
   const [bookmarks, setBookmarks] = useState([]);
@@ -11,7 +12,7 @@ function Bookmarks() {
     const fetchBookmarks = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:5000/api/products/category/Bookmark"
+          `${API_URL}/api/products/category/Bookmark`
         );
 
         setBookmarks(res.data);
@@ -27,7 +28,7 @@ function Bookmarks() {
         if (!token) return;
 
         const res = await axios.get(
-          "http://localhost:5000/api/wishlist",
+          `${API_URL}/api/wishlist`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -48,7 +49,9 @@ function Bookmarks() {
   // Check Wishlist
   const isWishlisted = (productId) => {
     return wishlist.some(
-      (item) => item.product._id === productId
+      (item) =>
+        item.product &&
+        String(item.product._id) === String(productId)
     );
   };
 
@@ -66,7 +69,9 @@ function Bookmarks() {
     try {
       if (alreadyWishlisted) {
         const item = wishlist.find(
-          (w) => w.product._id === productId
+          (w) =>
+            w.product &&
+            String(w.product._id) === String(productId)
         );
 
         setWishlist((prev) =>
@@ -74,7 +79,7 @@ function Bookmarks() {
         );
 
         await axios.delete(
-          `http://localhost:5000/api/wishlist/${item._id}`,
+          `${API_URL}/api/wishlist/${item._id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -92,7 +97,7 @@ function Bookmarks() {
         setWishlist((prev) => [...prev, tempItem]);
 
         const res = await axios.post(
-          "http://localhost:5000/api/wishlist/add",
+          `${API_URL}/api/wishlist/add`,
           {
             productId,
           },
@@ -116,7 +121,7 @@ function Bookmarks() {
 
       try {
         const res = await axios.get(
-          "http://localhost:5000/api/wishlist",
+          `${API_URL}/api/wishlist`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -142,7 +147,7 @@ function Bookmarks() {
 
     try {
       await axios.post(
-        "http://localhost:5000/api/cart/add",
+        `${API_URL}/api/cart/add`,
         {
           productId,
         },
@@ -199,6 +204,7 @@ function Bookmarks() {
             >
 
               {/* Wishlist */}
+
               <FaHeart
                 className="wishlist-icon"
                 color={
@@ -222,6 +228,7 @@ function Bookmarks() {
               <h3>₹{item.price}</h3>
 
               {/* Cart + WhatsApp */}
+
               <div className="product-buttons">
 
                 <button
@@ -238,13 +245,13 @@ function Bookmarks() {
                   onClick={() =>
                     window.open(
                       `https://wa.me/917099311104?text=${encodeURIComponent(
-                        `Hello Art Gallery! 
+                        `Hello Art Gallery!
 
 I'm interested in ordering a ${item.name}.
 
 Price: ₹${item.price}
 
-Please let me know the ordering process. Thank you! `
+Please let me know the ordering process. Thank you!`
                       )}`,
                       "_blank"
                     )
