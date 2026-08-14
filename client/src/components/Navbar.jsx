@@ -3,10 +3,19 @@ import {
   FaRegHeart,
   FaShoppingCart,
   FaRegUser,
+  FaBars,
+  FaTimes,
 } from "react-icons/fa";
+import { useState } from "react";
 
 function Navbar() {
   const token = localStorage.getItem("token");
+
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
     <nav className="navbar">
@@ -15,7 +24,11 @@ function Navbar() {
           LEFT - LOGO
       ========================= */}
 
-      <Link to="/" className="navbar-logo">
+      <Link
+        to="/"
+        className="navbar-logo"
+        onClick={closeMenu}
+      >
         <img
           src="/images/logo.png"
           alt="Art Gallery Logo"
@@ -30,22 +43,30 @@ function Navbar() {
           CENTER - MAIN NAVIGATION
       ========================= */}
 
-      <ul className="nav-links">
+      <ul className={`nav-links ${menuOpen ? "mobile-open" : ""}`}>
 
         <li>
-          <Link to="/">Home</Link>
+          <Link to="/" onClick={closeMenu}>
+            Home
+          </Link>
         </li>
 
         <li>
-          <Link to="/about">About</Link>
+          <Link to="/about" onClick={closeMenu}>
+            About
+          </Link>
         </li>
 
         <li>
-          <Link to="/login">Login</Link>
+          <Link to="/login" onClick={closeMenu}>
+            Login
+          </Link>
         </li>
 
         <li>
-          <Link to="/signup">Signup</Link>
+          <Link to="/signup" onClick={closeMenu}>
+            Signup
+          </Link>
         </li>
 
       </ul>
@@ -84,6 +105,19 @@ function Navbar() {
         </Link>
 
       </div>
+
+
+      {/* =========================
+          MOBILE MENU BUTTON
+      ========================= */}
+
+      <button
+        className="mobile-menu-button"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle navigation menu"
+      >
+        {menuOpen ? <FaTimes /> : <FaBars />}
+      </button>
 
     </nav>
   );
