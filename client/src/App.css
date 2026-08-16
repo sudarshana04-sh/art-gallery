@@ -14,6 +14,13 @@ body{
     color:#333;
 }
 
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 /* ==================================================
    NAVBAR
 ================================================== */
@@ -2418,6 +2425,833 @@ h6 {
 
   .cart-summary h2 {
     text-align: center;
+  }
+
+}
+/* =========================
+   MOBILE HERO
+========================= */
+
+@media (max-width: 768px) {
+
+  .home-main {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    width: 100%;
+    max-width: 100%;
+    min-height: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 35px 18px 40px;
+    gap: 30px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .hero-text {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+
+    box-sizing: border-box;
+  }
+
+  .hero-text h1 {
+    width: 100%;
+    max-width: 100%;
+
+    font-size: 2.25rem;
+    line-height: 1.08;
+    letter-spacing: -0.3px;
+
+    margin-bottom: 18px;
+
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .hero-text p {
+    width: 100%;
+    max-width: 100%;
+
+    font-size: 15px;
+    line-height: 1.55;
+
+    margin-bottom: 25px;
+
+    overflow-wrap: break-word;
+  }
+
+  .hero-btn {
+    padding: 12px 22px;
+    font-size: 14px;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-image img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+/* =========================
+   MOBILE ABOUT PAGE
+========================= */
+
+@media (max-width: 768px) {
+
+  .about-page {
+    padding: 40px 15px;
+  }
+
+  .about-page h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+  }
+
+  .about-subtitle {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 35px;
+  }
+
+  .about-container {
+    width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .about-text {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 25px 22px;
+
+    border-radius: 18px;
+
+    text-align: left;
+
+    box-sizing: border-box;
+  }
+
+  .about-text h2 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .about-text p {
+    font-size: 15.5px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  .artist-section {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .artist-section h2 {
+    font-size: 30px;
+  }
+
+  .artist-section p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .why-choose h2 {
+    font-size: 32px;
+  }
+
+  .why-choose p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 35px;
+  }
+
+  .feature-card {
+    padding: 22px;
+  }
+
+  .quote-section {
+    margin-top: 50px;
+    padding: 25px 10px;
+  }
+
+  .quote-section h2 {
+    font-size: 27px;
+  }
+}
+/* =========================
+   MOBILE LOGIN PAGE
+========================= */
+
+@media (max-width: 768px) {
+
+  .login-page {
+    min-height: calc(100vh - 65px);
+
+    padding: 30px 15px;
+
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 360px;
+
+    padding: 28px 22px;
+
+    border-radius: 20px;
+    box-sizing: border-box;
+  }
+
+  .login-card h1 {
+    font-size: 32px;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+
+  .login-card p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+  }
+
+  .login-card form {
+    gap: 15px;
+  }
+
+  .login-card input {
+    width: 100%;
+    padding: 13px;
+    font-size: 15px;
+    box-sizing: border-box;
+  }
+
+  .login-options {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .login-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .forgot-password {
+    white-space: nowrap;
+  }
+
+  .login-card button {
+    width: 100%;
+    padding: 13px;
+    font-size: 16px;
+  }
+
+  .signup-link {
+    margin-top: 22px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+/* =========================
+   MOBILE SIGNUP PAGE
+========================= */
+
+@media (max-width: 768px) {
+
+  .signup-page {
+    min-height: calc(100vh - 65px);
+
+    padding: 30px 15px;
+
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  .signup-card {
+    width: 100%;
+    max-width: 380px;
+
+    padding: 28px 22px;
+
+    border-radius: 20px;
+    box-sizing: border-box;
+  }
+
+  .signup-card h1 {
+    font-size: 32px;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+
+  .signup-card p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+  }
+
+  .signup-card form {
+    gap: 15px;
+  }
+
+  .signup-card input {
+    width: 100%;
+    padding: 13px;
+
+    font-size: 15px;
+
+    box-sizing: border-box;
+  }
+
+  .signup-card button {
+    width: 100%;
+
+    padding: 13px;
+
+    font-size: 16px;
+  }
+
+  .login-link {
+    margin-top: 22px;
+
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .login-link a {
+    margin-left: 4px;
+  }
+}
+/* =========================
+   MOBILE MY ACCOUNT PAGE
+========================= */
+
+@media (max-width: 768px) {
+
+  .account-page {
+    min-height: calc(100vh - 65px);
+
+    padding: 30px 15px;
+
+    box-sizing: border-box;
+  }
+
+  .account-card {
+    width: 100%;
+    max-width: 380px;
+
+    padding: 28px 22px;
+
+    border-radius: 20px;
+
+    box-sizing: border-box;
+  }
+
+  .account-card h1 {
+    font-size: 34px;
+    line-height: 1.05;
+
+    margin-bottom: 12px;
+  }
+
+  .account-card p {
+    font-size: 15px;
+    line-height: 1.5;
+
+    margin-bottom: 25px;
+  }
+
+  .account-menu {
+    gap: 14px;
+  }
+
+  .account-item {
+    width: 100%;
+
+    padding: 15px 18px;
+
+    gap: 14px;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+  }
+
+  .account-icon {
+    font-size: 20px;
+  }
+
+}
+/* =========================
+   MOBILE SHOP / COLLECTION PAGE
+========================= */
+
+@media (max-width: 768px) {
+
+  .collection-page {
+    padding: 35px 15px 50px;
+  }
+
+  .collection-page h1 {
+    font-size: 34px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .collection-page p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+  }
+
+  .style-container {
+    gap: 25px;
+  }
+
+  .style-card {
+    width: 100%;
+    max-width: 285px;
+    border-radius: 16px;
+  }
+
+  .style-card img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+  }
+
+  .style-card h2 {
+    font-size: 24px;
+    margin-top: 18px;
+    margin-bottom: 5px;
+  }
+
+  .style-card p {
+    font-size: 15px;
+    line-height: 1.5;
+
+    padding: 8px 18px;
+
+    min-height: auto;
+    margin-bottom: 15px;
+  }
+
+  .style-card button {
+    margin-bottom: 22px;
+    padding: 10px 22px;
+    font-size: 14px;
+  }
+}
+/* =========================
+   MOBILE PRODUCT PAGES
+   Portraits / Keychains / Bookmarks
+========================= */
+
+@media (max-width: 768px) {
+
+  .products-page {
+    padding: 35px 15px 50px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .products-page h1 {
+    font-size: 36px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .products-page > p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    padding: 0 8px;
+  }
+
+  .products-grid {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .product-card {
+  width: 100%;
+  max-width: 250px;
+  border-radius: 15px;
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.product-card h2 {
+  font-size: 21px;
+  line-height: 1.2;
+  margin: 14px 10px 6px;
+}
+
+.product-card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.product-card p {
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 0 12px;
+  margin-bottom: 12px;
+}
+
+.product-buttons {
+  width: calc(100% - 24px);
+  margin: 10px auto 16px;
+  gap: 7px;
+}
+
+.product-buttons button {
+  min-width: 0;
+  padding: 9px 5px;
+  font-size: 12px;
+}
+
+.wishlist-icon {
+  top: 10px;
+  right: 10px;
+  font-size: 19px;
+}
+}
+/* =========================
+   SMALLER MOBILE WISHLIST + CART
+========================= */
+
+@media (max-width: 768px) {
+
+  /* =========================
+     WISHLIST
+  ========================= */
+
+  .wishlist-page {
+    margin: 25px auto;
+    padding: 12px;
+  }
+
+  .wishlist-page h1 {
+    font-size: 27px;
+    margin-bottom: 25px;
+  }
+
+  .wishlist-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    justify-items: center;
+  }
+
+  .wishlist-card {
+    width: 100%;
+    max-width: 245px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .wishlist-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 9px;
+  }
+
+  .wishlist-card h2 {
+    font-size: 18px;
+    margin: 10px 0 4px;
+  }
+
+  .wishlist-card p {
+    font-size: 13px;
+    margin: 4px 0;
+  }
+
+  .wishlist-card h3 {
+    font-size: 17px;
+    margin: 7px 0 10px;
+  }
+
+  .wishlist-actions {
+    gap: 6px;
+  }
+
+  .wishlist-actions button {
+    padding: 8px 5px;
+    font-size: 11px;
+    border-radius: 5px;
+  }
+
+  .remove-wishlist-button {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+
+  /* =========================
+     CART
+  ========================= */
+
+  .cart-page {
+    margin: 25px auto;
+    padding: 12px;
+  }
+
+  .cart-page h1 {
+    font-size: 27px;
+    margin-bottom: 25px;
+  }
+
+  .cart-items {
+    gap: 16px;
+    align-items: center;
+  }
+
+  .cart-item {
+    width: 100%;
+    max-width: 245px;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+    padding: 12px;
+
+    border-radius: 14px;
+  }
+
+  .cart-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 9px;
+  }
+
+  .cart-item-info {
+    width: 100%;
+    text-align: center;
+  }
+
+  .cart-item-info h2 {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .cart-item-info p {
+    font-size: 13px;
+    margin: 4px 0;
+  }
+
+  .cart-item-info h3 {
+    font-size: 17px;
+    margin: 7px 0;
+  }
+
+  .quantity-controls {
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .quantity-controls button {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+
+  .quantity-controls span {
+    font-size: 15px;
+  }
+
+  .remove-cart-button {
+    font-size: 12px;
+  }
+
+  .cart-summary {
+    width: 100%;
+    max-width: 245px;
+    margin: 20px auto 0;
+    padding: 14px;
+    box-sizing: border-box;
+  }
+
+  .cart-summary h2 {
+    font-size: 18px;
+  }
+
+}
+/* =========================
+   SMALLER MOBILE PROFILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .profile-page {
+    margin: 25px auto;
+    padding: 12px;
+  }
+
+  .profile-page > h1 {
+    font-size: 28px;
+    margin-bottom: 25px;
+  }
+
+  .profile-card {
+    width: 100%;
+    max-width: 330px;
+
+    padding: 20px 18px;
+
+    border-radius: 16px;
+    box-sizing: border-box;
+  }
+
+  .profile-info h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .profile-field {
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+  }
+
+  .profile-field span {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .profile-field p {
+    font-size: 15px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  .profile-links {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .profile-option {
+    padding: 14px;
+    gap: 12px;
+    border-radius: 10px;
+  }
+
+  .profile-option-icon {
+    font-size: 22px;
+  }
+
+  .profile-option h3 {
+    font-size: 17px;
+  }
+
+  .profile-option p {
+    font-size: 13px;
+  }
+
+}
+/* =========================
+   MOBILE FOOTER
+========================= */
+
+@media (max-width: 768px) {
+
+  .footer {
+    padding: 30px 15px 25px;
+  }
+
+  .footer h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+  }
+
+  .footer-text {
+    max-width: 320px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .footer-contact {
+    margin: 30px 0;
+    gap: 22px;
+  }
+
+  .contact-item {
+    font-size: 14px;
+    gap: 8px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .social-icon {
+    font-size: 20px;
+  }
+
+  .delivery {
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  .footer hr {
+    width: 80%;
+  }
+
+  .copyright {
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+}
+@media (max-width: 768px) {
+
+  .footer-contact a[href^="mailto:"] {
+    font-size: 15px;
+    line-height: 1.4;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
 }

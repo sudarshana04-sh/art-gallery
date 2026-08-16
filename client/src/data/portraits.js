@@ -25,7 +25,7 @@ const portraits = [
   },
   {
     id: 5,
-    image: "/images/portrait-8x10.jpeg",   
+    image: "/images/8x8 portrait.jpeg",   
     size: "8 × 8",
     price: "₹499",
   },

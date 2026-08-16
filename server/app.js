@@ -16,13 +16,30 @@ const app = express();
 connectDB();
 
 const allowedOrigins = [
-  "http://localhost:5173",
   process.env.FRONTEND_URL,
 ];
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+      // Allow requests without an Origin header
+      // and any localhost port during development.
+      if (
+        !origin ||
+        /^http:\/\/localhost:\d+$/.test(origin)
+      ) {
+        callback(null, true);
+        return;
+      }
+
+      // Allow the deployed frontend
+      if (allowedOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error("Not allowed by CORS"));
+    },
   })
 );
 
