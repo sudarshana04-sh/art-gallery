@@ -6,16 +6,40 @@ import {
   FaBars,
   FaTimes,
 } from "react-icons/fa";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function Navbar() {
-  const token = localStorage.getItem("token");
+
+  const [token, setToken] = useState(
+    localStorage.getItem("token")
+  );
 
   const [menuOpen, setMenuOpen] = useState(false);
+
+
+  /* =========================
+     CHECK LOGIN STATUS
+  ========================= */
+
+  useEffect(() => {
+
+    const checkLoginStatus = () => {
+      setToken(localStorage.getItem("token"));
+    };
+
+    window.addEventListener("authChange", checkLoginStatus);
+
+    return () => {
+      window.removeEventListener("authChange", checkLoginStatus);
+    };
+
+  }, []);
+
 
   const closeMenu = () => {
     setMenuOpen(false);
   };
+
 
   return (
     <nav className="navbar">
@@ -63,11 +87,16 @@ function Navbar() {
           </Link>
         </li>
 
-        <li>
-          <Link to="/signup" onClick={closeMenu}>
-            Signup
-          </Link>
-        </li>
+
+        {/* SIGNUP ONLY APPEARS WHEN USER IS NOT LOGGED IN */}
+
+        {!token && (
+          <li>
+            <Link to="/signup" onClick={closeMenu}>
+              Signup
+            </Link>
+          </li>
+        )}
 
       </ul>
 

@@ -21,205 +21,8 @@ body {
   overflow-x: hidden;
 }
 
-/* ==================================================
-   NAVBAR
-================================================== */
-
-/* ===========================
-   Navbar
-=========================== */
-
-nav {
-  background-color: white;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 60px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo img {
-  width: 40px;
-  height: 40px;
-}
-
-.logo h2 {
-  color: #7a4e2d;
-  font-size: 28px;
-  margin: 0;
-}
-
-nav ul {
-  display: flex;
-  list-style: none;
-  gap: 40px;
-}
-
-nav li {
-  font-weight: bold;
-}
-
-nav a {
-  text-decoration: none;
-  color: #7a4e2d;
-  transition: 0.3s;
-  font-size: 20px;
-}
-
-nav a:hover {
-  color: #c96c4a;
-}
-.logout-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: inherit;
-  font-family: inherit;
-  color: inherit;
-}
-/* =========================
-   NAVBAR LOGO
-========================= */
-
-.navbar-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: inherit;
-}
-
-.navbar-logo-image {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-}
-
-.navbar-logo span {
-  font-size: 30px;
-  font-weight: 600;
-}
-/* =========================
-   NAVBAR
-========================= */
-
-.navbar {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  height: 75px;
-  padding: 0 70px;
-
-  background: white;
-}
-
-
-/* =========================
-   LEFT - LOGO
-========================= */
-
-.navbar-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  text-decoration: none;
-  color: #5d4037;
-
-  min-width: 220px;
-}
-
-.navbar-logo-image {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-}
-
-.navbar-logo span {
-  font-size: 30px;
-  font-weight: 600;
-}
-
-
-/* =========================
-   CENTER - NAVIGATION
-========================= */
-
-.nav-links {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-
-  display: flex;
-  align-items: center;
-  gap: 40px;
-
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-links li {
-  list-style: none;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: #6d452d;
-
-  font-size: 20px;
-  font-weight: 600;
-
-  transition: 0.3s;
-}
-
-.nav-links a:hover {
-  color: #9b6f5a;
-}
-
-
-/* =========================
-   RIGHT - ICONS
-========================= */
-
-.navbar-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-
-  gap: 22px;
-
-  min-width: 220px;
-}
-
-.navbar-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #5d4037;
-
-  font-size: 23px;
-
-  text-decoration: none;
-
-  transition: 0.3s;
-}
-
-.navbar-icon:hover {
-  color: #9b6f5a;
-  transform: translateY(-2px);
-}
-
+/* ===========================    Navbar =========================== */
+ nav {   background-color: white;   display: flex;   justify-content: space-between;   align-items: center;   padding: 12px 60px;   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); } .logo {   display: flex;   align-items: center;   gap: 12px; } .logo img {   width: 40px;   height: 40px; } .logo h2 {   color: #7a4e2d;   font-size: 28px;   margin: 0; } nav ul {   display: flex;   list-style: none;   gap: 40px; } nav li {   font-weight: bold; } nav a {   text-decoration: none;   color: #7a4e2d;   transition: 0.3s;   font-size: 20px; } nav a:hover {   color: #c96c4a; } .logout-btn {   background: none;   border: none;   cursor: pointer;   font-size: inherit;   font-family: inherit;   color: inherit; } /* =========================    NAVBAR LOGO ========================= */ .navbar-logo {   display: flex;   align-items: center;   gap: 10px;   text-decoration: none;   color: inherit; } .navbar-logo-image {   width: 42px;   height: 42px;   object-fit: contain; } .navbar-logo span {   font-size: 30px;   font-weight: 600; } /* =========================    NAVBAR ========================= */ .navbar {   position: relative;   display: flex;   align-items: center;   justify-content: space-between;   height: 75px;   padding: 0 70px;   background: white; } /* =========================    LEFT - LOGO ========================= */ .navbar-logo {   display: flex;   align-items: center;   gap: 10px;   text-decoration: none;   color: #5d4037;   min-width: 220px; } .navbar-logo-image {   width: 42px;   height: 42px;   object-fit: contain; } .navbar-logo span {   font-size: 30px;   font-weight: 600; } /* =========================    CENTER - NAVIGATION ========================= */ .nav-links {   position: absolute;   left: 50%;   transform: translateX(-50%);   display: flex;   align-items: center;   gap: 40px;   list-style: none;   margin: 0;   padding: 0; } .nav-links li {   list-style: none; } .nav-links a {   text-decoration: none;   color: #6d452d;   font-size: 20px;   font-weight: 600;   transition: 0.3s; } .nav-links a:hover {   color: #9b6f5a; } /* =========================    RIGHT - ICONS ========================= */ .navbar-actions {   display: flex;   align-items: center;   justify-content: flex-end;   gap: 22px;   min-width: 220px; } .navbar-icon {   display: flex;   align-items: center;   justify-content: center;   color: #5d4037;   font-size: 23px;   text-decoration: none;   transition: 0.3s; } .navbar-icon:hover {   color: #9b6f5a;   transform: translateY(-2px); }
 /* =========================
    MOBILE NAVBAR
 ========================= */
@@ -542,10 +345,10 @@ nav a:hover {
    PRODUCT PAGES (PORTRAITS + KEYCHAINS)
 ================================================== */
 
-.products-page{
-    padding:60px 80px;
-    text-align:center;
-     background-image:
+.products-page {
+    padding: 60px 80px;
+    text-align: center;
+    background-image:
         linear-gradient(
             rgba(255, 249, 245, 0.55),
             rgba(255, 249, 245, 0.55)
@@ -557,189 +360,429 @@ nav a:hover {
     background-repeat: no-repeat;
 }
 
-.products-page h1{
-    font-size:56px;
-    color:#5d4037;
-    line-height:1.2;
-    margin-bottom:15px;
+.products-page h1 {
+    font-size: 56px;
+    color: #5d4037;
+    line-height: 1.2;
+    margin-bottom: 15px;
 }
 
-.products-page>p{
-    font-size:22px;
-    color:#666;
-    margin-bottom:40px;
-    font-style:italic;
+.products-page > p {
+    font-size: 22px;
+    color: #666;
+    margin-bottom: 40px;
+    font-style: italic;
 }
 
-.products-grid{
-    display:flex;
-    justify-content:center;
-    gap:35px;
-    flex-wrap:wrap;
+
+/* ==================================================
+   PRODUCT GRID
+================================================== */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 300px);
+    justify-content: center;
+    gap: 35px;
 }
 
-.product-card{
-    width:300px;
-    background:#fff;
-    border-radius:18px;
-    overflow:hidden;
-    box-shadow:0 12px 30px rgba(0,0,0,.08);
-    transition:.3s;
-}
 
-.product-card:hover{
-    transform:translateY(-8px);
-}
-
-.product-card img{
-    width:100%;
-    height:260px;
-    object-fit:cover;
-}
-
-.lift-image{
-    object-position:center 15%;
-}
-
-.product-card h2{
-    color:#5d4037;
-    margin:20px 0 10px;
-    font-size:28px;
-}
-
-.product-card h3{
-    color:#a67c6b;
-    font-size:28px;
-    margin-bottom:18px;
-}
-
-.product-card p{
-    padding:0 20px;
-    color:#555;
-    line-height:1.6;
-    margin-bottom:20px;
-}
-
-.product-card button{
-    margin:0 20px 25px;
-    width:calc(100% - 40px);
-    padding:12px;
-    border:none;
-    border-radius:30px;
-    background:#a67c6b;
-    color:#fff;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.product-card button:hover{
-    background:#8b6b5d;
-}
-.wishlist-icon {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  z-index: 100;
-  cursor: pointer;
-  color: white;
-  pointer-events: auto;
-}
-
-.wishlist-icon:hover {
-  transform: scale(1.15);
-}
+/* ==================================================
+   PRODUCT CARD
+================================================== */
 
 .product-card {
-  position: relative;
+    width: 300px;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+    transition: .3s;
+    position: relative;
 }
+
+.product-card:hover {
+    transform: translateY(-8px);
+}
+
+
+/* ==================================================
+   PRODUCT IMAGE
+================================================== */
+
+.product-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.lift-image {
+    object-position: center 15%;
+}
+
+
+/* ==================================================
+   PRODUCT INFORMATION
+================================================== */
+
+.product-card h2 {
+    color: #5d4037;
+    margin: 12px 10px 5px;
+    font-size: 22px;
+}
+
+.product-card h3 {
+    color: #a67c6b;
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+.product-card p {
+    padding: 0 15px;
+    color: #555;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+
+/* ==================================================
+   PRODUCT BUTTONS
+================================================== */
+
 .product-buttons {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 15px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    padding: 0 10px 15px;
 }
 
 .product-buttons button {
-  flex: 1;
-  padding: 10px 8px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
+    flex: 1;
+    min-width: 0;
+    padding: 10px 5px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: .3s;
 }
+
+
+/* Add to Cart */
 
 .cart-button {
-  background-color: #333;
-  color: white;
+    flex: 0 0 42%;
+    background-color: #5d4037;
+    color: #fff;
 }
 
+
+/* Order on WhatsApp */
+
 .whatsapp-button {
-  background-color: #25D366;
-  color: white;
+    background-color: #25D366;
+    color: white;
+}
+
+.whatsapp-button:hover {
+    background-color: #1ebe5d;
+}
+
+
+/* ==================================================
+   WISHLIST
+================================================== */
+
+.wishlist-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+    cursor: pointer;
+    color: white;
+    pointer-events: auto;
+}
+
+.wishlist-icon:hover {
+    transform: scale(1.15);
+}
+
+
+/* ==================================================
+   MOBILE PRODUCT PAGES
+================================================== */
+
+@media (max-width: 768px) {
+
+    .products-page {
+        padding: 35px 12px;
+    }
+
+    .products-page h1 {
+        font-size: 36px;
+    }
+
+    .products-page > p {
+        font-size: 17px;
+        margin-bottom: 25px;
+    }
+
+
+    /* TWO CARDS SIDE-BY-SIDE */
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        width: 100%;
+    }
+
+
+    /* SMALLER CARDS */
+
+    .product-card {
+        width: 100%;
+        border-radius: 12px;
+    }
+
+
+    /* TALLER IMAGE */
+
+    .product-card img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+    }
+
+
+    /* SMALLER WHITE SECTION */
+
+    .product-card h2 {
+        font-size: 17px;
+        margin: 10px 5px 4px;
+    }
+
+    .product-card h3 {
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .product-card p {
+        font-size: 13px;
+        padding: 0 8px;
+        margin-bottom: 8px;
+        line-height: 1.3;
+    }
+
+
+    /* LONGER BUTTONS */
+
+    .product-buttons {
+        gap: 5px;
+        padding: 0 6px 10px;
+    }
+
+    .product-buttons button {
+        padding: 9px 3px;
+        font-size: 11px;
+        white-space: nowrap;
+        border-radius: 20px;
+    }
 }
 /* ==================================================
    BOOKMARK PAGE
 ================================================== */
 
-.bookmark-card{
-    width:760px;
-    display:flex;
-    align-items:center;
-    gap:30px;
-    background:#fff;
-    border-radius:20px;
-    padding:25px;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-    transition:.3s;
+/* Full page background */
+
+.products-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+
+    padding: 60px 80px;
+    text-align: center;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 249, 245, 0.55),
+            rgba(255, 249, 245, 0.55)
+        ),
+        url("/images/background2.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
-.bookmark-card:hover{
-    transform:translateY(-8px);
+
+/* ==================================================
+   BOOKMARK CARD
+================================================== */
+
+.bookmark-card {
+    width: 760px;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    transition: .3s;
+
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
-.bookmark-card img{
-    width:280px;
-    height:350px;
-    object-fit:cover;
-    border-radius:15px;
+
+.bookmark-card:hover {
+    transform: translateY(-8px);
 }
 
-.bookmark-info{
-    flex:1;
-    text-align:left;
+
+/* ==================================================
+   BOOKMARK IMAGE
+================================================== */
+
+.bookmark-card img {
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
 }
 
-.bookmark-info h2{
-    color:#5d4037;
-    font-size:32px;
-    margin-bottom:10px;
+
+/* ==================================================
+   BOOKMARK INFORMATION
+================================================== */
+
+.bookmark-info {
+    flex: 1;
+    text-align: left;
 }
 
-.bookmark-info h3{
-    color:#a67c6b;
-    font-size:30px;
-    margin-bottom:20px;
+
+.bookmark-info h2 {
+    color: #5d4037;
+    font-size: 32px;
+    margin-bottom: 10px;
 }
 
-.bookmark-info p{
-    color:#555;
-    line-height:1.7;
-    margin-bottom:30px;
+
+.bookmark-info h3 {
+    color: #a67c6b;
+    font-size: 30px;
+    margin-bottom: 20px;
 }
 
-.bookmark-info button{
-    background:#a67c6b;
-    color:#fff;
-    border:none;
-    padding:15px 35px;
-    border-radius:40px;
-    cursor:pointer;
-    transition:.3s;
+
+.bookmark-info p {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 30px;
 }
 
-.bookmark-info button:hover{
-    background:#8b6b5d;
-    transform:scale(1.05);
+
+/* ==================================================
+   BOOKMARK BUTTON
+================================================== */
+
+.bookmark-info button {
+    background: #a67c6b;
+    color: #fff;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+
+.bookmark-info button:hover {
+    background: #8b6b5d;
+    transform: scale(1.05);
+}
+
+
+/* ==================================================
+   MOBILE BOOKMARK PAGE
+================================================== */
+
+@media (max-width: 768px) {
+
+    .products-page {
+        min-height: 100vh;
+        box-sizing: border-box;
+
+        padding: 35px 10px;
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+
+    .bookmark-card {
+        width: 100%;
+        max-width: 380px;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 0;
+        padding: 0;
+
+        border-radius: 18px;
+        overflow: hidden;
+
+        margin: 0 auto;
+    }
+
+
+    .bookmark-card img {
+        width: 100%;
+        height: 280px;
+
+        object-fit: cover;
+        border-radius: 0;
+    }
+
+
+    .bookmark-info {
+        width: 100%;
+        text-align: center;
+        padding: 12px 15px 18px;
+        box-sizing: border-box;
+    }
+
+
+    .bookmark-info h2 {
+        font-size: 22px;
+        margin: 0 0 5px;
+    }
+
+
+    .bookmark-info h3 {
+        font-size: 20px;
+        margin: 0 0 12px;
+    }
+
+
+    .bookmark-info p {
+        font-size: 14px;
+        line-height: 1.4;
+        margin-bottom: 15px;
+    }
+
+
+    .bookmark-info button {
+        padding: 11px 25px;
+        font-size: 14px;
+    }
 }
 /* =====================================
             ABOUT PAGE
@@ -2910,52 +2953,58 @@ h6 {
   }
 
   .product-card {
-  width: 100%;
-  max-width: 250px;
-  border-radius: 15px;
-}
+    width: 100%;
+    max-width: 250px;
+    border-radius: 15px;
+    overflow: hidden;
+  }
 
-.product-card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-}
+  .product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
 
-.product-card h2 {
-  font-size: 21px;
-  line-height: 1.2;
-  margin: 14px 10px 6px;
+ .product-card h2 {
+  font-size: 19px;
+  line-height: 1.1;
+  margin: 7px 6px 3px;
 }
 
 .product-card h3 {
-  font-size: 20px;
-  margin-bottom: 12px;
+  font-size: 17px;
+  line-height: 1;
+  margin: 3px 0 5px;
 }
 
 .product-card p {
-  font-size: 14px;
-  line-height: 1.45;
-  padding: 0 12px;
-  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.3;
+  padding: 0 8px;
+  margin-bottom: 5px;
 }
 
 .product-buttons {
-  width: calc(100% - 24px);
-  margin: 10px auto 16px;
-  gap: 7px;
+  width: calc(100% - 18px);
+  margin: 5px auto 8px;
+  gap: 6px;
 }
 
 .product-buttons button {
+  flex: 1;
   min-width: 0;
-  padding: 9px 5px;
-  font-size: 12px;
+  padding: 7px 4px;
+  font-size: 10px;
+  line-height: 1.1;
+  border-radius: 5px;
 }
+  .wishlist-icon {
+    top: 10px;
+    right: 10px;
+    font-size: 19px;
+  }
 
-.wishlist-icon {
-  top: 10px;
-  right: 10px;
-  font-size: 19px;
-}
 }
 /* =========================
    SMALLER MOBILE WISHLIST + CART

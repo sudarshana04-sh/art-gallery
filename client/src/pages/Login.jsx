@@ -4,42 +4,46 @@ import axios from "axios";
 import Navbar from "../components/Navbar";
 import API_URL from "../api";
 
-
 function Login() {
   const navigate = useNavigate();
 
-const [email, setEmail] = useState("");
-const [password, setPassword] = useState("");
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  try {
-    const response = await axios.post(
-      `${API_URL}/api/auth/login`,
-      {
-        email,
-        password,
-      }
-    );
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-    // Save JWT Token
-    localStorage.setItem("token", response.data.token);
+    try {
+      const response = await axios.post(
+        `${API_URL}/api/auth/login`,
+        {
+          email,
+          password,
+        }
+      );
 
-    // Save User Details
-    localStorage.setItem(
-      "user",
-      JSON.stringify(response.data.user)
-    );
+      // Save JWT Token
+      localStorage.setItem("token", response.data.token);
 
-    alert(response.data.message);
+      // Tell Navbar that login happened
+      window.dispatchEvent(new Event("authChange"));
 
-    // Redirect to Home Page
-    navigate("/");
+      // Save User Details
+      localStorage.setItem(
+        "user",
+        JSON.stringify(response.data.user)
+      );
 
-  } catch (error) {
-    alert(error.response?.data?.message || "Login Failed");
-  }
-};
+      alert(response.data.message);
+
+      // Redirect to Home Page
+      navigate("/");
+
+    } catch (error) {
+      alert(error.response?.data?.message || "Login Failed");
+    }
+  };
+
   return (
     <>
       <Navbar />
@@ -57,18 +61,18 @@ const handleSubmit = async (e) => {
           <form onSubmit={handleSubmit}>
 
             <input
-  type="email"
-  placeholder="Email Address"
-  value={email}
-  onChange={(e) => setEmail(e.target.value)}
-/>
+              type="email"
+              placeholder="Email Address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
 
             <input
-  type="password"
-  placeholder="Password"
-  value={password}
-  onChange={(e) => setPassword(e.target.value)}
-/>
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
 
             <div className="login-options">
 
@@ -96,7 +100,7 @@ const handleSubmit = async (e) => {
 
             Don't have an account?
 
-           <Link to="/signup">Create Account</Link>
+            <Link to="/signup">Create Account</Link>
 
           </div>
 
