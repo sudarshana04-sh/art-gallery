@@ -15,7 +15,7 @@ const getAllProducts = async (req, res) => {
     console.error(error);
 
     res.status(500).json({
-      message: "Server Error",
+      message: "Internal Server Error",
     });
   }
 };
@@ -33,13 +33,20 @@ const getProductsByCategory = async (req, res) => {
       available: true,
     });
 
+    // No products found in this category
+    if (products.length === 0) {
+      return res.status(404).json({
+        message: "No products found in this category",
+      });
+    }
+
     res.status(200).json(products);
 
   } catch (error) {
     console.error(error);
 
     res.status(500).json({
-      message: "Server Error",
+      message: "Internal Server Error",
     });
   }
 };
@@ -94,7 +101,7 @@ const createProduct = async (req, res) => {
     console.error(error);
 
     res.status(500).json({
-      message: "Server Error",
+      message: "Internal Server Error",
     });
   }
 };
@@ -107,6 +114,13 @@ const updateProduct = async (req, res) => {
   try {
     const { id } = req.params;
 
+    // Check MongoDB ID format
+    if (!/^[0-9a-fA-F]{24}$/.test(id)) {
+      return res.status(400).json({
+        message: "Invalid product ID",
+      });
+    }
+
     const product = await Product.findByIdAndUpdate(
       id,
       req.body,
@@ -116,6 +130,7 @@ const updateProduct = async (req, res) => {
       }
     );
 
+    // Product ID is valid but product doesn't exist
     if (!product) {
       return res.status(404).json({
         message: "Product not found",
@@ -131,7 +146,7 @@ const updateProduct = async (req, res) => {
     console.error(error);
 
     res.status(500).json({
-      message: "Server Error",
+      message: "Internal Server Error",
     });
   }
 };
@@ -144,8 +159,16 @@ const deleteProduct = async (req, res) => {
   try {
     const { id } = req.params;
 
+    // Check MongoDB ID format
+    if (!/^[0-9a-fA-F]{24}$/.test(id)) {
+      return res.status(400).json({
+        message: "Invalid product ID",
+      });
+    }
+
     const product = await Product.findByIdAndDelete(id);
 
+    // Product ID is valid but product doesn't exist
     if (!product) {
       return res.status(404).json({
         message: "Product not found",
@@ -160,7 +183,7 @@ const deleteProduct = async (req, res) => {
     console.error(error);
 
     res.status(500).json({
-      message: "Server Error",
+      message: "Internal Server Error",
     });
   }
 };

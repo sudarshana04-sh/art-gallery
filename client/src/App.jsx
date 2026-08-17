@@ -36,13 +36,15 @@ function App() {
   element={<Wishlist />}
 />
 <Route path="/profile" element={<Profile />} />
+
 <Route
   path="/admin/login"
   element={<AdminLogin />}
 />
+
 <Route
-  path="/admin/login"
-  element={<AdminLogin />}
+  path="/admin"
+  element={<AdminDashboard />}
 />
 
 <Route

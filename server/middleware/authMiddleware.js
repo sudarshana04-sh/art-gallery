@@ -4,26 +4,41 @@ const authMiddleware = (req, res, next) => {
   try {
     const authHeader = req.header("Authorization");
 
+    // No Authorization header
     if (!authHeader) {
       return res.status(401).json({
-        message: "Access Denied. No token provided.",
+        message: "Unauthorized",
+      });
+    }
+
+    // Check Bearer token format
+    if (!authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({
+        message: "Unauthorized",
       });
     }
 
     // Remove "Bearer "
-    const token = authHeader.startsWith("Bearer ")
-      ? authHeader.substring(7)
-      : authHeader;
+    const token = authHeader.substring(7);
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    // Verify JWT
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET
+    );
 
+    // Store decoded user information
     req.user = decoded;
 
+    // Continue to the next middleware/controller
     next();
 
   } catch (error) {
+    console.error(error);
+
+    // Invalid or expired token
     return res.status(401).json({
-      message: "Invalid Token",
+      message: "Unauthorized",
     });
   }
 };

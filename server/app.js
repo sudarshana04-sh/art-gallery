@@ -22,6 +22,7 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: (origin, callback) => {
+
       // Allow requests without an Origin header
       // and any localhost port during development.
       if (
@@ -45,14 +46,49 @@ app.use(
 
 app.use(express.json());
 
+
+// ==========================
+// API ROUTES
+// ==========================
+
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/products", productRoutes);
 
+
+// ==========================
+// ROOT ROUTE
+// ==========================
+
 app.get("/", (req, res) => {
   res.send("🎉 Art Gallery Backend is Running!");
 });
+
+
+// ==========================
+// 404 - ROUTE NOT FOUND
+// ==========================
+
+app.use((req, res) => {
+  res.status(404).json({
+    message: "Route not found",
+  });
+});
+
+
+// ==========================
+// GLOBAL ERROR HANDLER
+// ==========================
+
+app.use((err, req, res, next) => {
+  console.error(err);
+
+  res.status(500).json({
+    message: "Internal Server Error",
+  });
+});
+
 
 module.exports = app;
