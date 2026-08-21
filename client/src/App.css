@@ -21,8 +21,151 @@ body {
   overflow-x: hidden;
 }
 
-/* ===========================    Navbar =========================== */
- nav {   background-color: white;   display: flex;   justify-content: space-between;   align-items: center;   padding: 12px 60px;   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); } .logo {   display: flex;   align-items: center;   gap: 12px; } .logo img {   width: 40px;   height: 40px; } .logo h2 {   color: #7a4e2d;   font-size: 28px;   margin: 0; } nav ul {   display: flex;   list-style: none;   gap: 40px; } nav li {   font-weight: bold; } nav a {   text-decoration: none;   color: #7a4e2d;   transition: 0.3s;   font-size: 20px; } nav a:hover {   color: #c96c4a; } .logout-btn {   background: none;   border: none;   cursor: pointer;   font-size: inherit;   font-family: inherit;   color: inherit; } /* =========================    NAVBAR LOGO ========================= */ .navbar-logo {   display: flex;   align-items: center;   gap: 10px;   text-decoration: none;   color: inherit; } .navbar-logo-image {   width: 42px;   height: 42px;   object-fit: contain; } .navbar-logo span {   font-size: 30px;   font-weight: 600; } /* =========================    NAVBAR ========================= */ .navbar {   position: relative;   display: flex;   align-items: center;   justify-content: space-between;   height: 75px;   padding: 0 70px;   background: white; } /* =========================    LEFT - LOGO ========================= */ .navbar-logo {   display: flex;   align-items: center;   gap: 10px;   text-decoration: none;   color: #5d4037;   min-width: 220px; } .navbar-logo-image {   width: 42px;   height: 42px;   object-fit: contain; } .navbar-logo span {   font-size: 30px;   font-weight: 600; } /* =========================    CENTER - NAVIGATION ========================= */ .nav-links {   position: absolute;   left: 50%;   transform: translateX(-50%);   display: flex;   align-items: center;   gap: 40px;   list-style: none;   margin: 0;   padding: 0; } .nav-links li {   list-style: none; } .nav-links a {   text-decoration: none;   color: #6d452d;   font-size: 20px;   font-weight: 600;   transition: 0.3s; } .nav-links a:hover {   color: #9b6f5a; } /* =========================    RIGHT - ICONS ========================= */ .navbar-actions {   display: flex;   align-items: center;   justify-content: flex-end;   gap: 22px;   min-width: 220px; } .navbar-icon {   display: flex;   align-items: center;   justify-content: center;   color: #5d4037;   font-size: 23px;   text-decoration: none;   transition: 0.3s; } .navbar-icon:hover {   color: #9b6f5a;   transform: translateY(-2px); }
+/* ===========================
+   NAVBAR
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600&display=swap');
+
+.navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 50px;
+  padding: 0 60px;
+
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ===========================
+   LEFT - LOGO
+=========================== */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: #5d4037;
+  min-width: 220px;
+}
+
+.navbar-logo-image {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+/* ONLY "Art Gallery" uses Clash Display */
+.navbar-logo span {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+
+/* ===========================
+   CENTER - NAVIGATION
+   Home / About / Login
+=========================== */
+
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 40px;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #6d452d;
+
+  /* Keep your existing font */
+  font-size: 18px;
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #9b6f5a;
+}
+
+
+/* ===========================
+   RIGHT - ICONS
+=========================== */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+  min-width: 220px;
+}
+
+.navbar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #5d4037;
+  font-size: 22px;
+  text-decoration: none;
+
+  transition: 0.3s;
+}
+
+.navbar-icon:hover {
+  color: #9b6f5a;
+  transform: translateY(-2px);
+}
+
+
+/* ===========================
+   LOGOUT BUTTON
+=========================== */
+
+.logout-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  font-size: inherit;
+  font-family: inherit;
+  color: inherit;
+}
+
+
+/* ===========================
+   LOGOUT BUTTON
+=========================== */
+
+.logout-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  font-family: 'Clash Display', sans-serif;
+  font-size: inherit;
+  color: inherit;
+}
 /* =========================
    MOBILE NAVBAR
 ========================= */
@@ -44,7 +187,7 @@ body {
 @media (max-width: 768px) {
 
   .navbar {
-    height: 65px;
+    height: 45px;
     padding: 0 18px;
   }
 
@@ -59,7 +202,7 @@ body {
   }
 
   .navbar-logo span {
-    font-size: 22px;
+    font-size: 19px;
   }
 
 

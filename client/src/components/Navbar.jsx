@@ -54,7 +54,7 @@ function Navbar() {
         onClick={closeMenu}
       >
         <img
-          src="/images/logo.png"
+          src="/images/ArtGallery1.png"
           alt="Art Gallery Logo"
           className="navbar-logo-image"
         />
