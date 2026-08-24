@@ -8,6 +8,23 @@ function Cart() {
   const [cart, setCart] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Handle expired login session
+  const handleAuthError = (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+
+      alert("Session timeout, please login again.");
+
+      window.location.href = "/login";
+
+      return true;
+    }
+
+    return false;
+  };
+
+  // Fetch cart
   const fetchCart = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -27,8 +44,12 @@ function Cart() {
       );
 
       setCart(res.data);
+
     } catch (error) {
-      console.error(error);
+      if (!handleAuthError(error)) {
+        console.error(error);
+      }
+
     } finally {
       setLoading(false);
     }
@@ -58,7 +79,9 @@ function Cart() {
       await fetchCart();
 
     } catch (error) {
-      console.error(error);
+      if (!handleAuthError(error)) {
+        console.error(error);
+      }
     }
   };
 
@@ -86,7 +109,32 @@ function Cart() {
       await fetchCart();
 
     } catch (error) {
-      console.error(error);
+      if (!handleAuthError(error)) {
+        console.error(error);
+      }
+    }
+  };
+
+  // Remove product from cart
+  const removeItem = async (id) => {
+    try {
+      const token = localStorage.getItem("token");
+
+      await axios.delete(
+        `${API_URL}/api/cart/${id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      await fetchCart();
+
+    } catch (error) {
+      if (!handleAuthError(error)) {
+        console.error(error);
+      }
     }
   };
 
@@ -100,7 +148,9 @@ function Cart() {
   // WhatsApp ordering
   const orderOnWhatsApp = () => {
     let message = `Hello Art Gallery!\n\n`;
-    message += `I would like to place an order for the following products:\n\n`;
+
+    message +=
+      `I would like to place an order for the following products:\n\n`;
 
     cart.forEach((item) => {
       message += `• ${item.product.name}`;
@@ -119,11 +169,13 @@ function Cart() {
 
     message += `--------------------------\n`;
     message += `Total: ₹${total}\n\n`;
-    message += `Please let me know the ordering process. Thank you!`;
+    message +=
+      `Please let me know the ordering process. Thank you!`;
 
-    const whatsappURL = `https://wa.me/917099311104?text=${encodeURIComponent(
-      message
-    )}`;
+    const whatsappURL =
+      `https://wa.me/917099311104?text=${encodeURIComponent(
+        message
+      )}`;
 
     window.open(whatsappURL, "_blank");
   };

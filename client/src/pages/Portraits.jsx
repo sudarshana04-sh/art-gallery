@@ -8,6 +8,21 @@ function Portraits() {
   const [products, setProducts] = useState([]);
   const [wishlist, setWishlist] = useState([]);
 
+  const handleAuthError = (error) => {
+  if (error.response?.status === 401) {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    alert("Session timeout, please login again.");
+
+    window.location.href = "/login";
+
+    return true;
+  }
+
+  return false;
+};
+
   useEffect(() => {
     const fetchPortraits = async () => {
       try {
@@ -38,8 +53,10 @@ function Portraits() {
 
         setWishlist(res.data);
       } catch (error) {
-        console.error(error);
-      }
+  if (!handleAuthError(error)) {
+    console.error(error);
+  }
+}
     };
 
     fetchPortraits();
@@ -137,27 +154,33 @@ function Portraits() {
         );
       }
 
-    } catch (error) {
-      console.error(error);
+  } catch (error) {
+  if (handleAuthError(error)) {
+    return;
+  }
 
-      // If something goes wrong,
-      // reload the actual wishlist from database
-      try {
-        const res = await axios.get(
-          `${API_URL}/api/wishlist`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+  console.error(error);
 
-        setWishlist(res.data);
-
-      } catch (reloadError) {
-        console.error(reloadError);
+  // If something else goes wrong,
+  // reload the actual wishlist from database
+  try {
+    const res = await axios.get(
+      `${API_URL}/api/wishlist`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       }
+    );
+
+    setWishlist(res.data);
+
+  } catch (reloadError) {
+    if (!handleAuthError(reloadError)) {
+      console.error(reloadError);
     }
+  }
+}
   };
 
   // =========================
@@ -187,10 +210,12 @@ function Portraits() {
 
       alert("Product added to cart! 🛒");
 
-    } catch (error) {
-      console.error(error);
-      alert("Unable to add product to cart.");
-    }
+   } catch (error) {
+  if (!handleAuthError(error)) {
+    console.error(error);
+    alert("Unable to add product to cart.");
+  }
+}
   };
 
   // =========================

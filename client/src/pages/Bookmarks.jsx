@@ -8,6 +8,22 @@ function Bookmarks() {
   const [bookmarks, setBookmarks] = useState([]);
   const [wishlist, setWishlist] = useState([]);
 
+  // Handle expired login session
+  const handleAuthError = (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+
+      alert("Session timeout, please login again.");
+
+      window.location.href = "/login";
+
+      return true;
+    }
+
+    return false;
+  };
+
   useEffect(() => {
     const fetchBookmarks = async () => {
       try {
@@ -38,7 +54,9 @@ function Bookmarks() {
 
         setWishlist(res.data);
       } catch (error) {
-        console.error(error);
+        if (!handleAuthError(error)) {
+          console.error(error);
+        }
       }
     };
 
@@ -117,8 +135,15 @@ function Bookmarks() {
         );
       }
     } catch (error) {
+      // Handle expired session
+      if (handleAuthError(error)) {
+        return;
+      }
+
       console.error(error);
 
+      // If another error occurs,
+      // reload the actual wishlist from database.
       try {
         const res = await axios.get(
           `${API_URL}/api/wishlist`,
@@ -130,8 +155,11 @@ function Bookmarks() {
         );
 
         setWishlist(res.data);
+
       } catch (reloadError) {
-        console.error(reloadError);
+        if (!handleAuthError(reloadError)) {
+          console.error(reloadError);
+        }
       }
     }
   };
@@ -159,9 +187,12 @@ function Bookmarks() {
       );
 
       alert("Product added to cart! 🛒");
+
     } catch (error) {
-      console.error(error);
-      alert("Unable to add product to cart.");
+      if (!handleAuthError(error)) {
+        console.error(error);
+        alert("Unable to add product to cart.");
+      }
     }
   };
 

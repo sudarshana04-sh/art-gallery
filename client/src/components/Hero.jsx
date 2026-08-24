@@ -29,7 +29,7 @@ function Hero() {
       <div className="hero-image">
 
         <img
-          src="/images/finally.png"
+          src="/images/finally.jpeg"
           alt="Art Gallery handmade artwork collection"
         />
 

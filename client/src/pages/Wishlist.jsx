@@ -1,13 +1,29 @@
 import Navbar from "../components/Navbar";
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { FaHeart } from "react-icons/fa";
 import API_URL from "../api";
 
 function Wishlist() {
   const [wishlist, setWishlist] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Handle expired login session
+  const handleAuthError = (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+
+      alert("Session timeout, please login again.");
+
+      window.location.href = "/login";
+
+      return true;
+    }
+
+    return false;
+  };
+
+  // Fetch Wishlist
   const fetchWishlist = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -27,8 +43,12 @@ function Wishlist() {
       );
 
       setWishlist(res.data);
+
     } catch (error) {
-      console.error(error);
+      if (!handleAuthError(error)) {
+        console.error(error);
+      }
+
     } finally {
       setLoading(false);
     }
@@ -55,8 +75,11 @@ function Wishlist() {
       setWishlist((prev) =>
         prev.filter((item) => item._id !== id)
       );
+
     } catch (error) {
-      console.error(error);
+      if (!handleAuthError(error)) {
+        console.error(error);
+      }
     }
   };
 
@@ -83,9 +106,12 @@ function Wishlist() {
       );
 
       alert("Product added to cart! 🛒");
+
     } catch (error) {
-      console.error(error);
-      alert("Unable to add product to cart.");
+      if (!handleAuthError(error)) {
+        console.error(error);
+        alert("Unable to add product to cart.");
+      }
     }
   };
 
