@@ -303,7 +303,7 @@ body {
   justify-content: space-between;
   align-items: center;
 
-  padding: 70px 60px 40px;
+  padding: 20px 60px 40px;
   gap: 50px;
 }
 
@@ -3447,3 +3447,64 @@ h6 {
   }
 
 }
+
+.hero-announcement {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(93, 64, 55, 0.15);
+  border-radius: 8px;
+
+  width: 100%;
+  max-width: 650px;
+  box-sizing: border-box;
+
+  padding: 20px 22px;
+  margin-bottom: 20px;
+
+  text-align: left;
+}
+
+.hero-announcement h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 26px;
+  font-weight: 600;
+  font-style: italic;
+
+  color: #5d4037;
+  margin: 0 0 8px;
+}
+
+.hero-text .hero-announcement p {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+
+  color: #5d4037;
+  line-height: 1.6;
+  margin: 5px 0;
+}
+
+.hero-text .hero-announcement .advance-booking {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+  .hero-announcement {
+    max-width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
+  }
+
+  .hero-announcement h3 {
+    font-size: 21px;
+  }
+
+  .hero-text .hero-announcement p {
+    font-size: 12px;
+  }
+}
+
+

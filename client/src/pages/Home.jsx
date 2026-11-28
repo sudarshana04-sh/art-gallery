@@ -1,3 +1,4 @@
+
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { Link } from "react-router-dom";
@@ -19,8 +20,6 @@ function Home() {
         ========================= */}
 
         <section className="home-collections">
-
-        
 
           <p className="collection-intro">
             Discover our handmade creations and find something
@@ -50,7 +49,6 @@ function Home() {
               <span>View Collection →</span>
             </Link>
 
-
             {/* Keychains */}
 
             <Link
@@ -71,7 +69,6 @@ function Home() {
 
               <span>View Collection →</span>
             </Link>
-
 
             {/* Bookmarks */}
 
@@ -100,7 +97,6 @@ function Home() {
 
       </div>
 
-
       {/* =========================
           STAY CONNECTED
       ========================= */}
@@ -127,7 +123,6 @@ function Home() {
             @art__gallery04
           </a>
 
-
           <a
             href="mailto:sudarshanasharma04@gmail.com"
             className="contact-item"
@@ -135,7 +130,6 @@ function Home() {
             <MdEmail className="social-icon" />
             sudarshanasharma04@gmail.com
           </a>
-
 
           <a
             href="https://wa.me/917099311104"
@@ -156,7 +150,6 @@ function Home() {
         </p>
 
       </footer>
-
     </>
   );
 }

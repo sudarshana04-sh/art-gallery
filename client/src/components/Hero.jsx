@@ -6,6 +6,24 @@ function Hero() {
 
       <div className="hero-text">
 
+        {/* Order Announcement */}
+
+        <div className="hero-announcement">
+
+          <h3>A Little Announcement!!</h3>
+
+          <p>
+            Currently not accepting orders for the month of December.
+            We'll be back and ready to create your beautiful
+            artworks from January 2027 onwards.
+          </p>
+
+          <p className="advance-booking">
+            Advance bookings for January are now open! 🤍
+          </p>
+
+        </div>
+
         <h1>
           Discover Beautiful
           <br />
@@ -24,7 +42,6 @@ function Hero() {
         </Link>
 
       </div>
-
 
       <div className="hero-image">
 
